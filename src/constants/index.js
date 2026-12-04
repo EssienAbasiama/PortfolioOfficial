@@ -274,7 +274,7 @@ const projects = [
   {
     name: "Àdùn",
     description:
-      "A concept Lagos restaurant where party jollof, egusi and suya share a revolving lazy-Susan with tonkotsu and carbonara. Rising steam, self-drawing callouts, a sushi & small-chops belt, a live dish builder, rider tracking and a wax-sealed reservation, every plate drawn in code.",
+      "A concept Lagos restaurant, as a website and an iOS and Android app, where party jollof, egusi and suya share a revolving lazy-Susan with tonkotsu and carbonara. Rising steam, self-drawing callouts, a sushi & small-chops belt, a live dish builder, rider tracking and a wax-sealed reservation, every plate drawn in code.",
     tags: [
       {
         name: "Next.js 16",
@@ -285,11 +285,12 @@ const projects = [
         color: "green-text-gradient",
       },
       {
-        name: "Creative Development",
+        name: "React Native",
         color: "pink-text-gradient",
       },
     ],
     image: adun,
+    video: { card: "/videos/adun-card.mp4", full: "/videos/adun-demo.mp4" },
     source_code_link: "https://github.com/EssienAbasiama/restaurant",
     live_site_link: "https://adun-rose.vercel.app/",
   },
