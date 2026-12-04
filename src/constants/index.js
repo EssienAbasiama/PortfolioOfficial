@@ -36,6 +36,7 @@ import {
   watchcord,
   grandx,
   adun,
+  zobo,
 
 } from "../assets";
 
@@ -246,6 +247,29 @@ const projects = [
     image: wibe,
     source_code_link: "https://github.com/EssienAbasiama/wibe-studio-house",
     live_site_link: "https://wibe-studio-umber.vercel.app/"
+  },
+  {
+    name: "ZOBO & CO.",
+    description:
+      "A concept Nigerian hibiscus drink brand, as a website and an iOS and Android app. The juice is simulated live: it waves, splashes at your cursor, pours into a glass, drips between sections and fills a bottle while your order is on its way.",
+    tags: [
+      {
+        name: "Next.js 16",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "React Native",
+        color: "green-text-gradient",
+      },
+      {
+        name: "WebGL",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: zobo,
+    video: { card: "/videos/zobo-card.mp4", full: "/videos/zobo-demo.mp4" },
+    source_code_link: "https://github.com/EssienAbasiama/zobo-co",
+    live_site_link: "https://zobo-co-gules.vercel.app/",
   },
   {
     name: "Àdùn",
