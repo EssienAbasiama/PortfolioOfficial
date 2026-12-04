@@ -41,7 +41,7 @@ export const ProjectVideo = ({ src, poster, name }) => {
   );
 };
 
-// The same clip, large enough to read. Opens over the page with controls.
+// The same clip, large enough to read and with its sound on. Opens over the page with controls.
 export const VideoDialog = ({ src, poster, name, onClose }) => {
   const ref = useRef(null);
 
@@ -58,7 +58,7 @@ export const VideoDialog = ({ src, poster, name, onClose }) => {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       className='m-auto p-0 bg-transparent overflow-visible backdrop:bg-black/80'
-      style={{ width: "min(94vw, 112vh)", maxWidth: "none" }}
+      style={{ width: "min(94vw, 150vh)", maxWidth: "none" }}
     >
       <button
         type='button'
@@ -72,7 +72,6 @@ export const VideoDialog = ({ src, poster, name, onClose }) => {
         src={src}
         poster={poster}
         autoPlay
-        muted
         loop
         controls
         playsInline
