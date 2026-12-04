@@ -33,6 +33,7 @@ import tripguide from "./tripguide.png";
 import watchcord from "./discord.png";
 import grandx from "./grandx.png";
 import adun from "./adun.jpg";
+import zobo from "./zobo.jpg";
 import p2pfi from "./company/p2pfi.jpeg";
 import nestlypay from "./company/Nestlypay.jpeg";
 import groomlog from "./company/Groomlog.jpeg";
@@ -53,6 +54,7 @@ export {
   watchcord,
   grandx,
   adun,
+  zobo,
   backend,
   creator,
   mobile,
