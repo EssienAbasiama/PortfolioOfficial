@@ -13,6 +13,14 @@ import hrScreenshot5 from "../assets/HR_screenshot/WhatsApp Image 2026-03-14 at 
 import hrScreenshot6 from "../assets/HR_screenshot/WhatsApp Image 2026-03-14 at 5.jpeg";
 import hrScreenshot7 from "../assets/HR_screenshot/WhatsApp Image 2026-03-14 at 6.jpeg";
 import hrScreenshot8 from "../assets/HR_screenshot/WhatsApp Image 2026-03-14 at 7.jpeg";
+import zoboFlavours from "../assets/zobo-app/01-flavours.jpg";
+import zoboZeroSugar from "../assets/zobo-app/02-zero-sugar.jpg";
+import zoboBottle from "../assets/zobo-app/03-bottle.jpg";
+import zoboCart from "../assets/zobo-app/04-cart.jpg";
+import zoboHoldToOrder from "../assets/zobo-app/05-hold-to-order.jpg";
+import zoboTracking from "../assets/zobo-app/06-tracking.jpg";
+import zoboRewards from "../assets/zobo-app/07-rewards.jpg";
+import zoboYou from "../assets/zobo-app/08-you.jpg";
 import staybookToday from "../assets/staybook/01-today.jpg";
 import staybookCalendar from "../assets/staybook/02-calendar.jpg";
 import staybookBooking from "../assets/staybook/03-booking.jpg";
@@ -21,6 +29,63 @@ import staybookInsights from "../assets/staybook/05-insights.jpg";
 import staybookInbox from "../assets/staybook/06-inbox.jpg";
 
 const mobileApps = [
+  {
+    name: "ZOBO & CO.",
+    subtitle: "Hibiscus Drink Ordering & Rewards",
+    context: "Personal project · iOS & Android",
+    badge: "Built with Expo & React Native",
+    image: zoboFlavours,
+    video: "/videos/zobo-app-demo.mp4",
+    description:
+      "ZOBO & CO. is a concept Nigerian hibiscus drink brand, and this is its ordering app. Every screen runs on juice that is simulated live: it waves when you swipe, splashes when you touch it, tips with the phone and fills a bottle while your order is on its way. I designed and built it end to end. Payments and deliveries are simulated.",
+    features: [
+      "Swipe between four flavours; the new juice pours in from the side and the whole app changes colour with the bottle.",
+      "Drag to turn the bottle, then pick a size and watch the juice rise around it.",
+      "Added bottles fly into the cart, which works out bulk discounts and free delivery.",
+      "Delivery in Lagos, Abuja and Port Harcourt, each with its own stock, fees and time slots.",
+      "Hold to order: the button fills with juice as you press, so nobody orders by accident.",
+      "Order tracking as a bottle that fills up through four delivery steps.",
+      "A loyalty bottle that rises with every delivery; ten bottles earn a free one.",
+      "Favourite flavour, saved addresses and past orders, all kept on the phone.",
+    ],
+    tech: ["Expo", "React Native", "TypeScript", "Skia", "Reanimated"],
+    techGroups: [
+      {
+        title: "Mobile Development",
+        items: [
+          "Expo SDK 58 and Expo Router",
+          "React Native 0.88",
+          "TypeScript",
+        ],
+      },
+      {
+        title: "Graphics & Motion",
+        items: [
+          "Live juice drawn with a React Native Skia shader",
+          "Wave and splash physics on the UI thread with Reanimated worklets",
+          "Gesture Handler for swiping, turning and stirring",
+          "Haptics, and simpler motion for people who ask for less",
+        ],
+      },
+      {
+        title: "State & Logic",
+        items: [
+          "Zustand, saved on the device with AsyncStorage",
+          "Prices, cities and cart rules shared with the Next.js website",
+        ],
+      },
+    ],
+    screenshots: [
+      zoboFlavours,
+      zoboZeroSugar,
+      zoboBottle,
+      zoboCart,
+      zoboHoldToOrder,
+      zoboTracking,
+      zoboRewards,
+      zoboYou,
+    ],
+  },
   {
     name: "QCloseHR",
     subtitle: "HR & Workforce Management System",
@@ -915,8 +980,8 @@ const MobileApps = () => {
         className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
         Two production apps live on the Apple App Store and Google Play Store,
-        used by real organizations, plus Staybook, a product I designed and
-        built end to end. All built with React Native.
+        used by real organizations, plus ZOBO & CO. and Staybook, two products
+        I designed and built end to end. All built with React Native.
       </motion.p>
 
       <div className="mt-16 flex flex-wrap justify-center gap-14 sm:gap-20">
