@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {Tilt} from "react-tilt";
 import { motion} from "framer-motion";
 
@@ -7,6 +7,7 @@ import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
+import { ProjectVideo, VideoDialog } from "./ProjectVideo";
 
 const ProjectCard = ({
   index,
@@ -14,9 +15,12 @@ const ProjectCard = ({
   description,
   tags,
   image,
+  video,
   source_code_link,
   live_site_link
 }) => {
+  const [watching, setWatching] = useState(false);
+
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
       <Tilt
@@ -32,16 +36,38 @@ const ProjectCard = ({
         style={{cursor:"pointer"}}
         onClick={() => window.open(live_site_link, "_blank")}
         >
-          <img
-            src={image}
-            alt='project_image'
-            className='w-full h-full object-cover rounded-2xl'
-            
-          />
+          {video ? (
+            <ProjectVideo src={video.card} poster={image} name={name} />
+          ) : (
+            <img
+              src={image}
+              alt='project_image'
+              className='w-full h-full object-cover rounded-2xl'
+            />
+          )}
 
-          <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
+          <div className='absolute inset-0 flex justify-end gap-2 m-3 card-img_hover pointer-events-none [&>*]:pointer-events-auto'>
+            {video && (
+              <button
+                type='button'
+                aria-label={`Watch the ${name} video full size`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setWatching(true);
+                }}
+                className='black-gradient w-10 h-10 rounded-full flex justify-center items-center text-white'
+              >
+                <svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' strokeWidth='1.75' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+                  <path d='M10 2h4v4M14 2 9.500 6.500M6 14H2v-4M2 14l4.500-4.500' />
+                </svg>
+              </button>
+            )}
             <div
-              onClick={() => window.open(source_code_link, "_blank")}
+              onClick={(e) => {
+                // Otherwise the card opens the live site as well.
+                e.stopPropagation();
+                window.open(source_code_link, "_blank");
+              }}
               className='black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer'
             >
               <img
@@ -69,6 +95,14 @@ const ProjectCard = ({
           ))}
         </div>
       </Tilt>
+      {watching && (
+        <VideoDialog
+          src={video.full}
+          poster={image}
+          name={name}
+          onClose={() => setWatching(false)}
+        />
+      )}
     </motion.div>
   );
 };
